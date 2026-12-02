@@ -59,10 +59,10 @@ class MatchTemplate
         }
 
         $context = method_exists($event, 'getContext') ? $event->getContext() : $view->get('context');
-        /** @var ResultsModel $model */
-        $model = $view->getModel();
 
         if ($context === 'com_jfilters.results') {
+            /** @var ResultsModel $model */
+            $model = $view->getModel();
             $pagination = $model->getPagination();
             $query = $model->getQuery();
             $menuItem = Factory::getApplication()->getMenu()->getActive();
